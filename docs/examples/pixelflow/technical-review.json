@@ -1,0 +1,16 @@
+{
+  "file": "PixelFlow-一批素材从零散到就绪-光影精修A版.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 1509,
+  "seconds": 50.3,
+  "audio": "Original A AAC packets and timestamps identical",
+  "fullDecode": true,
+  "browser": {
+    "duration": 50.3,
+    "ended": true,
+    "totalFrames": 1509,
+    "droppedFrames": 3
+  }
+}
