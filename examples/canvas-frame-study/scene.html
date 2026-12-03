@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Frame study</title>
+<canvas width="1280" height="720" aria-label="Frame study"></canvas>
+<script src="settings.cjs"></script>
+<script>
+const { fps, seconds, cueFrames, accent } = globalThis.videoSettings;
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d', { alpha: false });
+const clamp = t => Math.max(0, Math.min(1, t));
+const ease = t => {
+  const n = clamp(t);
+  return n * n * (3 - 2 * n);
+};
+
+window.seek = (frame, color = accent) => {
+  if (!Number.isInteger(frame) || frame < 0 || frame >= fps * seconds) {
+    throw new RangeError('Expected an integer frame inside the clip');
+  }
+  const time = frame / fps;
+  const arrival = ease(frame / cueFrames[0]);
+  const reveal = ease((frame - cueFrames[0]) / (cueFrames[1] - cueFrames[0]));
+  const finish = ease((frame - cueFrames[2]) / 18);
+  const centerX = 962;
+  const centerY = 351;
+  const background = ctx.createRadialGradient(centerX, centerY, 50, centerX, centerY, 1000);
+  background.addColorStop(0, '#22323a');
+  background.addColorStop(1, '#0b131b');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = '#35464f';
+  for (let x = 64; x <= 1216; x += 24) {
+    for (let y = 64; y <= 664; y += 24) ctx.fillRect(x, y, 1, 1);
+  }
+  ctx.strokeStyle = '#4a5a60';
+  ctx.strokeRect(64.5, 64.5, 1151, 591);
+
+  ctx.save();
+  ctx.translate(centerX, centerY + (1 - arrival) * 77);
+  ctx.rotate(-0.53 + arrival * 0.28 + reveal * 0.37 - finish * 0.12);
+  ctx.scale(0.72 + arrival * 0.28, 0.72 + arrival * 0.28);
+  for (let i = 21; i >= 0; i--) {
+    const angle = (i - 10) * (0.026 + reveal * 0.016);
+    ctx.save();
+    ctx.translate(0, (i - 10) * (4 + reveal * 4));
+    ctx.rotate(angle);
+    ctx.globalAlpha = 0.32 + (1 - i / 22) * 0.68;
+    ctx.fillStyle = i === 0 ? color : '#1a252d';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = i === 0 ? 2 : 1;
+    ctx.beginPath();
+    ctx.roundRect(-119, -119, 238, 238, 43);
+    ctx.fill();
+    ctx.stroke();
+    if (i === 0) {
+      ctx.strokeStyle = '#17252d';
+      ctx.beginPath();
+      ctx.arc(0, 0, 64, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.18 + reveal * 0.82));
+      ctx.stroke();
+      ctx.fillStyle = '#17252d';
+      ctx.beginPath();
+      ctx.arc(0, 0, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  ctx.fillStyle = color;
+  ctx.font = '17px Consolas, monospace';
+  ctx.fillText('MOTION STUDY', 106, 131);
+  ctx.fillStyle = '#f1f0e8';
+  ctx.font = 'bold 90px Arial, sans-serif';
+  ctx.fillText('Frame by', 99, 320);
+  ctx.fillText('frame.', 99, 414);
+
+  ctx.fillStyle = '#627078';
+  ctx.fillRect(106, 552, 470, 1);
+  ctx.fillStyle = color;
+  ctx.fillRect(106, 551, 470 * frame / (fps * seconds - 1), 3);
+  for (const cue of cueFrames) {
+    const x = 106 + 470 * cue / (fps * seconds - 1);
+    ctx.fillStyle = frame >= cue ? color : '#627078';
+    ctx.beginPath();
+    ctx.arc(x, 552, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#b7c1c1';
+  ctx.font = '16px Consolas, monospace';
+  ctx.fillText(`${String(frame).padStart(3, '0')} F  /  ${time.toFixed(2)} S`, 106, 591);
+};
+seek(0);
+</script>
+</html>

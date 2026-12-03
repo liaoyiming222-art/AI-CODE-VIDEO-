@@ -1,0 +1,39 @@
+{
+  "seekOrder": [
+    60,
+    18,
+    119,
+    60
+  ],
+  "firstSeekSha256": "3bf8ab1f0b7fb3163f58974fa32077c053558f1539d28cc5badf1757a17ca799",
+  "repeatedSeekSha256": "3bf8ab1f0b7fb3163f58974fa32077c053558f1539d28cc5badf1757a17ca799",
+  "beforeSha256": "5171bf821d6f5498c2599de71bd25acff0c59b0d6a2998eabfecc960a31f2946",
+  "afterSha256": "3bf8ab1f0b7fb3163f58974fa32077c053558f1539d28cc5badf1757a17ca799",
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "frames": 120
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "cueFrames": [
+      18,
+      60,
+      96
+    ],
+    "decodedCuePeaks": [
+      7881,
+      7872,
+      7805
+    ]
+  },
+  "fullDecode": "passed",
+  "chromePlayback": {
+    "ended": true,
+    "displayedFrames": 120,
+    "duration": 4
+  }
+}

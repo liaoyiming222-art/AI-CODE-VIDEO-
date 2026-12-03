@@ -1,0 +1,10 @@
+{
+  "name": "canvas-frame-study",
+  "private": true,
+  "scripts": {
+    "render": "node render.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}
