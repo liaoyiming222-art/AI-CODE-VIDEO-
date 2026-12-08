@@ -1,0 +1,45 @@
+{
+  "product": {
+    "version": "0.6.8",
+    "demoData": "虚构的新品发布文案",
+    "verified": {
+      "readInput": true,
+      "save": true,
+      "keywordMatchCount": 1,
+      "insertion": true,
+      "newVersionCount": 3,
+      "oldBodyRetained": true,
+      "previewCurrentBody": true
+    }
+  },
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 928,
+    "durationSeconds": 30.933333333333334
+  },
+  "frameIndexStartsAt": 0,
+  "textTransfer": {
+    "start": 10.833333333333334,
+    "end": 11.366666666666667
+  },
+  "visualPacketsMatch": 928,
+  "originalEffectsPreservedInPcm": true,
+  "mix": {
+    "music": "原创摇摆爵士",
+    "integratedLufs": -19.12,
+    "truePeakDbtp": -4.84
+  },
+  "unmutedPlaybacks": [
+    {
+      "duration": 30.933333,
+      "rate": 1
+    },
+    {
+      "duration": 3.8,
+      "rate": 1
+    }
+  ],
+  "approval": "已通过技术验收，当前混音的用户审阅待确认"
+}
