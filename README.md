@@ -2,6 +2,22 @@
 
 把实际做过的代码视频拆成可复用的制作方法。这里记录怎样从产品取证、分镜和样片走到可逐帧修改、可重复导出的成片。
 
+## 成片下载与案例索引
+
+| 作品 | 画面与声音 | 制作记录 | MP4 原片 |
+| --- | --- | --- | --- |
+| ApplyFlow 校招填表助手 | 手绘水彩 · 木吉他 · 50 秒 | [逐段看制作](docs/ApplyFlow.md) | [下载 41.7 MB](https://github.com/liaoyiming222-art/AI-CODE-VIDEO-/releases/download/applyflow-50s-b/applyflow-50s-b.mp4) |
+| 提示词口袋 | 分层界面 · 爵士 · 30.93 秒 | [案例复盘](docs/软件发布片制作案例.md#prompt-pocket-case) | [下载 9.1 MB](https://github.com/liaoyiming222-art/AI-CODE-VIDEO-/releases/download/prompt-pocket-30s/prompt-pocket-30s.mp4) |
+| PixelFlow | 三维运镜 · 批量处理 · 50.3 秒 | [镜头与改稿](docs/软件发布片制作案例.md) | 仅提供关键帧 |
+
+[全部发布与样片](https://github.com/liaoyiming222-art/AI-CODE-VIDEO-/releases) · [制作与验收流程](docs/制作与验收流程.md) · [AI 执行清单](docs/软件发布片制作流程-AI执行版.md)
+
+## ApplyFlow · 一份简历，不必填写一百遍
+
+<img src="assets/applyflow/frame-9.jpg" width="49%" alt="一份简历面对大量空白网申表"> <img src="assets/applyflow/frame-25.jpg" width="49%" alt="手绘连线把档案内容送入表单">
+
+同一份简历如何在不同网申页面复用？从百张表单的手绘画面切到实际侧栏，再用三条薄荷绿连线展示字段匹配。[查看 14 镜时间线和声音制作](docs/ApplyFlow.md)
+
 ## 代表案例 · PixelFlow 光影精修 A 版
 
 ![PixelFlow 50.3 秒宣传片实际成片关键帧](assets/pixelflow/final-frames.jpg)
